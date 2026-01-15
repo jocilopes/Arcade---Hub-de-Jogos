@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frogger Neon - Águia Arcade</title>
+    <link rel="stylesheet" href="frogger.css">
+</head>
+<body>
+
+    <header class="topo">
+        <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+    </header>
+
+    <div class="game-container">
+        <div id="game-wrapper">
+            
+            <div class="hud">
+                <div>SCORE: <span id="score">0</span></div>
+                <div>VIDAS: <span id="lives">3</span></div>
+                <div>NÍVEL: <span id="level-display">1</span></div>
+            </div>
+
+            <canvas id="froggerCanvas" width="440" height="440"></canvas>
+            
+            <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+                ⛶ Tela Cheia
+            </button>
+        </div>
+    </div>
+
+    <script src="frogger.js"></script>
+</body>
+</html>

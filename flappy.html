@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flappy Bird - Águia Arcade</title>
+  <link rel="stylesheet" href="styleFlappy.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+  </header>
+
+  <div class="game-container">
+    <div id="game-wrapper">
+        <div id="status">Score: 0</div>
+        <canvas id="flappyCanvas" width="400" height="600"></canvas>
+        
+        <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+          ⛶ Tela Cheia
+        </button>
+    </div>
+  </div>
+
+  <script src="flappy.js"></script>
+</body>
+</html>

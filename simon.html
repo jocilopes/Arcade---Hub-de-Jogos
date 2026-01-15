@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Neon - Águia Arcade</title>
+    <link rel="stylesheet" href="simon.css"> </head>
+<body>
+
+    <header class="topo">
+        <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+    </header>
+
+    <div class="game-container">
+        <div id="game-wrapper">
+            <div id="status">Nível 0</div>
+            
+            <div class="simon-board">
+                <div class="pad green" id="0"></div>
+                <div class="pad red" id="1"></div>
+                <div class="pad yellow" id="2"></div>
+                <div class="pad blue" id="3"></div>
+            </div>
+            
+            <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+                ⛶ Tela Cheia
+            </button>
+        </div>
+    </div>
+
+    <script src="simon.js"></script>
+</body>
+</html>

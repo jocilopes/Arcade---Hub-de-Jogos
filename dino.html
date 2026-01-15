@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dino Neon - Águia Arcade</title>
+    <link rel="stylesheet" href="dino.css">
+</head>
+<body>
+
+    <header class="topo">
+        <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+    </header>
+
+    <div class="game-container">
+        <div id="game-wrapper">
+            <div id="status">Score: 0</div>
+            
+            <canvas id="dinoCanvas" width="800" height="400"></canvas>
+            
+            <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+                ⛶ Tela Cheia
+            </button>
+        </div>
+    </div>
+
+    <script src="dino.js"></script>
+</body>
+</html>

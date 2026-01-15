@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Neon - Águia Arcade</title>
+    <link rel="stylesheet" href="sudoku.css">
+</head>
+<body>
+
+    <header class="topo">
+        <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+    </header>
+
+    <div class="game-container">
+        <div id="game-wrapper">
+            
+            <div class="hud-panel">
+                <div id="difficulty-display">Dificuldade: Fácil</div>
+                <div id="timer">00:00</div>
+            </div>
+
+            <div id="sudoku-grid">
+                </div>
+            
+            <div class="controls-container">
+                <button class="btn-arcade secondary" onclick="resetBoard()">↺ Reiniciar</button>
+                <button class="btn-arcade" onclick="checkSolution()">✓ Verificar</button>
+            </div>
+
+            <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+                ⛶ Tela Cheia
+            </button>
+        </div>
+    </div>
+
+    <script src="sudoku.js"></script>
+</body>
+</html>

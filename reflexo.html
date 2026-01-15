@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste de Reflexo - Águia Arcade</title>
+  <link rel="stylesheet" href="styleReflexo.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+  </header>
+
+  <div class="game-container">
+    <div id="game-wrapper">
+        <div id="status">Fase 1</div>
+        
+        <div id="reflexoBox"></div>
+        
+        <p id="reflexoInfo">Aguardando início...</p>
+        
+        <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+          ⛶ Tela Cheia
+        </button>
+    </div>
+  </div>
+
+  <script src="reflexo.js"></script>
+</body>
+</html>

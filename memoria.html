@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Memória - Águia Arcade</title>
+  <link rel="stylesheet" href="styleMemoria.css">
+</head>
+
+<body>
+
+  <header class="topo">
+    <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+  </header>
+
+  <div class="game-container">
+    <div id="game-wrapper">
+        <div id="status">Fase 1 | Movimentos: 0</div>
+        
+        <div id="memoryBoard" class="memory-board"></div>
+        
+        <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+          ⛶ Tela Cheia
+        </button>
+    </div>
+  </div>
+
+  <script src="memoria.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desvie do Bloco - Águia Arcade</title>
+  <link rel="stylesheet" href="styleDesvie.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+  </header>
+
+  <div class="game-container">
+    <div id="game-wrapper">
+        <div id="status">Score: 0</div>
+        
+        <canvas id="gameCanvas" width="400" height="500"></canvas>
+        
+        <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+          ⛶ Tela Cheia
+        </button>
+    </div>
+  </div>
+
+  <script src="desvie.js"></script>
+</body>
+</html>

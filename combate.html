@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combate Espacial - Águia Arcade</title>
+  <link rel="stylesheet" href="combate.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+  </header>
+
+  <div class="game-container">
+    <div id="game-wrapper">
+        <div class="hud">
+            <div id="scoreDisplay">Score: 0</div>
+            <div id="levelDisplay">Nível: 1</div>
+            <div id="livesDisplay">❤️❤️❤️</div>
+        </div>
+        
+        <canvas id="gameCanvas" width="600" height="600"></canvas>
+        
+        <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+          ⛶ Tela Cheia
+        </button>
+    </div>
+  </div>
+
+  <script src="combate.js"></script>
+</body>
+</html>

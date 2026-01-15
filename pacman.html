@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac-Man Neon - Águia Arcade</title>
+    <link rel="stylesheet" href="pacman.css">
+</head>
+<body>
+
+    <header class="topo">
+        <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+    </header>
+
+    <div class="game-container">
+        <div id="game-wrapper">
+            
+            <div class="hud">
+                <div>SCORE: <span id="score">0</span></div>
+                <div>NÍVEL: <span id="level">1</span></div>
+            </div>
+
+            <canvas id="pacmanCanvas" width="380" height="420"></canvas>
+            
+            <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+                ⛶ Tela Cheia
+            </button>
+        </div>
+    </div>
+
+    <script src="pacman.js"></script>
+</body>
+</html>

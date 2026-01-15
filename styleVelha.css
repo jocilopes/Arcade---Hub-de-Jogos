@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+/* ================= BASE ================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  color: #e5e7eb;
+  background: linear-gradient(-45deg, #0f172a, #020617, #1a1a2e, #05124c);
+  background-size: 400% 400%;
+  animation: fundoAnimado 15s ease infinite;
+  min-height: 100vh;
+}
+
+@keyframes fundoAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ================= HEADER ================= */
+.topo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  position: relative;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Dropdown Menu */
+.menu-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 20px;
+  display: none;
+  flex-direction: column;
+  background: #1e293b;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  z-index: 100;
+  min-width: 150px;
+}
+.menu-dropdown.ativo { display: flex; }
+.menu-dropdown a { padding: 10px; border-radius: 6px; }
+.menu-dropdown a:hover { background: rgba(255,255,255,0.1); }
+
+/* ================= HERO (ÁREA PRINCIPAL) ================= */
+.hero-store {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  padding: 32px;
+  min-height: 60vh;
+}
+
+.hero-main {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end; /* Texto embaixo */
+  background: #000;
+}
+
+.hero-main video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.hero-main-content {
+  position: relative;
+  z-index: 2;
+  padding: 40px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  width: 100%;
+}
+
+.hero-main-content h1 { font-size: 2.5rem; margin-bottom: 10px; }
+.hero-btn {
+  display: inline-block;
+  background: #22c55e;
+  color: #000;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: transform 0.2s;
+}
+.hero-btn:hover { background: #16a34a; transform: scale(1.05); }
+
+/* Lado Direito do Hero */
+.hero-side { display: flex; flex-direction: column; gap: 24px; }
+.hero-card {
+  position: relative;
+  flex: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111;
+  display: flex;
+  align-items: flex-end;
+}
+.hero-card video {
+  position: absolute;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+.hero-card-content {
+  position: relative; z-index: 2; padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .hero-store { grid-template-columns: 1fr; }
+  .hero-main { min-height: 40vh; }
+}
+
+/* ================= MENU DE JOGOS (GRID) ================= */
+.menu {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.menu a {
+  background: #1f2937;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.menu a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  background: #2d3748;
+}
+
+.menu a img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+/* ================= PET VIRTUAL ================= */
+.pet {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.pet-bubble {
+  background: #fff;
+  color: #000;
+  padding: 12px;
+  border-radius: 12px 12px 0 12px;
+  max-width: 200px;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  display: none; /* Aparece via JS se quiser, ou tire o display:none */
+}
+
+.pet-avatar {
+  width: 60px; height: 60px;
+  background: #22c55e;
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 15px #22c55e;
+  transition: transform 0.2s;
+}
+.pet-avatar img { width: 40px; }
+.pet-avatar:hover { transform: scale(1.1); }
+
+/* ================= JOGO DA VELHA (Styles que faltavam) ================= */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+}
+
+#status {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: #334155;
+  padding: 10px;
+  border-radius: 16px;
+}
+
+.cell {
+  width: 150px;
+  height: 150px;
+  background: #1e293b;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 64px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.cell:hover { background: #334155; }
+
+/* Cores para X e O */
+.cell:contains("X") { color: #38bdf8; } /* Não funciona nativo CSS puro, mas o texto herda a cor base se não especificar */
+/* Ajuste via JS seria ideal para cores, mas aqui vai o básico */
+
+/* OVERLAY (Menu e Game Over) */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s;
+}
+
+.overlay h1 {
+  font-size: 3rem;
+  color: #ffffff;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.overlay button {
+  background: #e2e8f0;
+  color: #0f172a;
+  border: none;
+  padding: 16px 32px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  margin: 10px;
+  width: 250px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.overlay button:hover {
+  background: #4faaff;
+  transform: translateY(-3px);
+  color: #fff;
+}
+
+.overlay p {
+  color: #94a3b8;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

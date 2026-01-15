@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Master - Águia Arcade</title>
+    <link rel="stylesheet" href="typing.css">
+</head>
+<body>
+
+    <header class="topo">
+        <a href="index.html" style="margin-top: 10px; color: #ffffff;">⬅ Voltar ao Menu Principal</a>
+    </header>
+
+    <div class="game-container">
+        <div id="game-wrapper">
+            
+            <div id="status-bar">
+                <div class="stat-item" id="scoreDisplay">Score: 0</div>
+                <div class="stat-item" id="livesDisplay">❤️❤️❤️</div>
+            </div>
+
+            <canvas id="typingCanvas" width="800" height="600"></canvas>
+            
+            <div id="virtual-keyboard"></div>
+
+            <button id="btnFullscreen" class="btn-arcade" onclick="toggleFullscreen()">
+                ⛶ Tela Cheia
+            </button>
+        </div>
+    </div>
+
+    <script src="typing.js"></script>
+</body>
+</html>

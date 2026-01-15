@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+/* ================= BASE ================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  color: #e5e7eb;
+  background: linear-gradient(-45deg, #0f172a, #020617, #1a1a2e, #05124c);
+  background-size: 400% 400%;
+  animation: fundoAnimado 15s ease infinite;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+@keyframes fundoAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ================= HEADER ================= */
+.topo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 10;
+}
+
+/* ================= ÁREA DO JOGO ================= */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(100vh - 100px);
+}
+
+/* WRAPPER */
+#game-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 10px;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+/* === MODO TELA CHEIA === */
+#game-wrapper:fullscreen {
+  background: #000;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  padding: 0;
+  border-radius: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* O Jogo (Canvas) */
+canvas {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  image-rendering: pixelated; /* Deixa o pixel art nítido */
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh; 
+}
+
+#game-wrapper:fullscreen canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #0f172a;
+  max-height: none;
+}
+
+/* Status (Placar) */
+#status {
+  font-size: 24px; font-weight: 700; color: #ffffff;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  z-index: 20;
+}
+
+#game-wrapper:fullscreen #status {
+  position: absolute;
+  top: 30px;
+  font-size: 32px;
+  background: rgba(0,0,0,0.5);
+  padding: 5px 20px;
+  border-radius: 20px;
+}
+
+/* Botão Arcade */
+.btn-arcade {
+  background: #e2e8f0;
+  color: #0f172a;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.2s ease;
+  font-family: 'Manrope', sans-serif;
+  box-shadow: 0 4px 0 rgba(255,255,255,0.2);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.btn-arcade:hover {
+  background: #22c55e;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #16a34a;
+}
+
+.btn-arcade:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #16a34a;
+}
+
+#game-wrapper:fullscreen .btn-arcade {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(5px);
+  box-shadow: none;
+}
+#game-wrapper:fullscreen .btn-arcade:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+/* OVERLAY (Menus) */
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  border-radius: 16px;
+  backdrop-filter: blur(5px);
+}
+
+#game-wrapper:fullscreen .overlay {
+  border-radius: 0;
+  position: fixed;
+  z-index: 200;
+}
+
+.overlay h1 { font-size: 3rem; color: #22c55e; margin-bottom: 30px; text-align: center; }
+.overlay p { color: #94a3b8; margin-top: 20px; font-size: 1rem; cursor: pointer; text-decoration: underline; }
+
+.overlay .btn-arcade {
+  width: 260px;
+  justify-content: center;
+  background: #e2e8f0;
+  color: #0f172a;
+  box-shadow: 0 4px 0 rgba(255,255,255,0.2);
+  position: static;
+}
+.overlay .btn-arcade:hover {
+  background: #22c55e;
+  color: #fff;
+  box-shadow: 0 6px 0 #16a34a;
+}
